@@ -1,6 +1,6 @@
-const db = require('mysql8');
+const mysql = require('mysql8');
 
-db.createConnection({
+const db = mysql.createConnection({
   host: "localhost",
   user: "root",
   password: "",
