@@ -7,10 +7,12 @@ const bodyParser = require('body-parser');
 app.use(bodyParser.json());
 // db
 const db = require('./conn')
+// custom response
+const response = require ('./response')
 
 // setup home + postman
 app.get("/", (req, res) => {
-  res.send('Endpoint Utama');
+  res.send('Selamat datang di endpoint Utama');
   console.log('Mengakses endpoint utama...');  
 })
 
@@ -18,6 +20,26 @@ app.get("/", (req, res) => {
 app.get('/parser', (req, res) => {
   res.send('Body Parser Testing (console.log)');
   console.log({urlParam: req.query});
+});
+
+// ambil semua data buku
+app.get('/buku', (req, res) => {
+  const sql = "SELECT * FROM buku";
+  db.query(sql, (err, result) => {
+    res.send(result);
+  })
+  console.log("Mengambil semua data buku!");
+})
+
+// find, return data penulis, dan judul buku dengan mencari ID
+app.get('/find', (req, res) => {
+  const sql = `SELECT penulis, judul FROM buku WHERE id = ${req.query.id}`;
+
+  // query
+  db.query(sql, (err, result) => {    
+    response(202, result, `DATA DARI ID ${req.query.id}`, res);
+    console.log('MENCARI DATA DARI ID ', req.query.id);
+  })
 })
 
 app.listen(port, () => {
