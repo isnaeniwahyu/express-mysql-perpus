@@ -44,16 +44,17 @@ app.get('/find', (req, res) => {
 
 // cari, return total buku dengan kategori tertentu memakai array []
 app.get('/cari', (req, res) => {  
-  const sql = `SELECT judul FROM buku WHERE kategori = '${req.query.kategori}'`;  
-  
+  const sql = `SELECT judul FROM buku WHERE kategori = '${req.query.kategori}'`;
   // query
-  db.query(sql, (err, result) => {
-    // pake map buat hapus keynya.
-    const buku = result.map(k => k.judul);
-
-    response(200, buku, `JUDUL BUKU DENGAN KATEGORI ${req.query.kategori}`, res);        
+  db.query(sql, (err, result) => {    
+    const judul_buku = result.map(value => value.judul);
+    if (judul_buku.length === 0) {
+      response(404, judul_buku, `Tidak ada buku dengan kategori ${req.query.kategori}`, res);
+    } else {
+      response(200, judul_buku, `Buku-buku dengan kategori ${req.query.kategori}`, res);    
+    }
   })
-  console.log('Mengambil judul buku dengan kategori', req.query.kategori);
+  console.log('Mengambil judul buku dengan kategori', req.query.kategori);  
 })
 
 app.listen(port, () => {
