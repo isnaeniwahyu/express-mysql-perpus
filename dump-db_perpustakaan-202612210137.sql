@@ -34,6 +34,16 @@ CREATE TABLE `buku` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `buku`
+--
+
+LOCK TABLES `buku` WRITE;
+/*!40000 ALTER TABLE `buku` DISABLE KEYS */;
+INSERT INTO `buku` VALUES (1,'Harry Potter: The Sorcerer','J.K Rowling','FIKSI','2001-02-26',5),(2,'Harry Potter: Glass of wine','J.K Rowling','FIKSI','2004-08-19',3),(3,'Harry Potter: Phoneix','J.K Rowling','FIKSI','2005-12-14',4),(4,'Harry Potter: Fire Choals','J.K Rowling','FIKSI','2006-12-08',5),(5,'Song of Ice and Fire','George R.R Martin','FIKSI','2005-03-16',9),(6,'Matematika Tingkat Dasar','Wahyu Isnaeni','PENDIDIKAN','2016-12-12',10),(7,'Matematika Tingkat Menengah','Wahyu Isnaeni','PENDIDIKAN','2015-02-10',5),(8,'Matematika Tingkat Lanjutan','Wahyu Isnaeni','PENDIDIKAN','2017-12-17',8),(9,'Teori Gravity','Albert Einstein','SAINS','2022-12-15',3),(10,'Teori Kekuatan Listrik','Isaac Newton','SAINS','2020-09-16',3);
+/*!40000 ALTER TABLE `buku` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Dumping events for database 'db_perpustakaan'
 --
 
@@ -50,4 +60,4 @@ CREATE TABLE `buku` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-18 19:58:55
+-- Dump completed on 2026-12-21  1:37:15
