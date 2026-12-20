@@ -28,8 +28,7 @@ app.get('/buku', (req, res) => {
   db.query(sql, (err, result) => {
     // check jika error
     if(err) {
-      console.error(err)
-      return;
+      console.error(err)      
     }
 
     res.send(result);
@@ -61,13 +60,19 @@ app.get('/find', (req, res) => {
 })
 
 // cari, return total buku dengan kategori tertentu memakai array []
-app.get('/cari', (req, res) => {  
+app.get('/cari', (req, res) => {    
   // anti-SQL Injection
   const sql = `SELECT judul FROM buku WHERE kategori = ?`;
   const kategori = req.query.kategori;  
     
   // query
-  db.query(sql, [kategori], (err, result) => {    
+  db.query(sql, [kategori], (err, result) => {
+    // catch error
+    if (err) {
+      console.error(err);
+      return;
+    }
+
     const judul_buku = result.map(value => value.judul);
     if (judul_buku.length === 0) {
       response(404, judul_buku, `Tidak ada buku dengan kategori ${req.query.kategori}`, res);    
