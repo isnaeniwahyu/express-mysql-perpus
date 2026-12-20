@@ -33,8 +33,12 @@ app.get('/buku', (req, res) => {
 
 // find, return data penulis, dan judul buku dengan mencari ID
 app.get('/find', (req, res) => {
+  // case jika tanpa memasukkan parameter
+  if (req.query.id === undefined) {
+    response(404, 'NO DATA', 'HARUS KIRIM DENGAN PARAMETER, E.G: id', res);
+  }
   const sql = `SELECT penulis, judul FROM buku WHERE id = ${req.query.id}`;
-
+  
   // query
   db.query(sql, (err, result) => {    
     response(200, result, `DATA DARI ID ${req.query.id}`, res);
@@ -43,7 +47,10 @@ app.get('/find', (req, res) => {
 })
 
 // cari, return total buku dengan kategori tertentu memakai array []
-app.get('/cari', (req, res) => {  
+app.get('/cari', (req, res) => {
+  if (req.query.kategori === undefined)  {
+    response(404, "undefined", 'TIDAK ADA KATEGORI YANG DIMASUKKAN', res);
+  }
   const sql = `SELECT judul FROM buku WHERE kategori = '${req.query.kategori}'`;
   // query
   db.query(sql, (err, result) => {    
